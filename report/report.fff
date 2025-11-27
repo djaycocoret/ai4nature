@@ -1,0 +1,15 @@
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/efficientnet.png}
+    \caption{Top: EfficientNetB7 is able to memorise the training set, however, fails to generalise.
+    Bottom: Cross entropy loss for the validation set actually increases, which point to the model memorising the testset instead of generalising}
+    \label{fig:effcientnet}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/efficient_pred.png}
+    \caption{While EfficientNetB7 is able to classify some classes, such as \textit{plastic film} and \textit{pop tab}, correctly, it performs worse than chance on the class \textit{disposable plastic cup}}
+    \label{fig:effecientnet_pred}
+\end{figure}

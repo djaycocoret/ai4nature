@@ -1,0 +1,141 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title{Automated Trash Classification: Comparing MobileNetV2 to EfficientNetB5}
+\author{Djayco Coret}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+Automated trash classification has numerous of benefits for the environment.
+For starters, it can automate the labour intensive process of manually checking each item before sorting.
+Automated recycling will also improve accuracy, as individual responsibility will be traded for a system.
+
+A subset of the Trash Annotations in COntext (TACO) was used for training and validating the model.
+
+A comparison was made between MobileNetV2 and EfficientNetB5.
+MobileNetV2 is a lightweight model capable of running on small devices \cite{tan_efficientnet_2020}.
+EfficientNetB5 is a bigger model used for comparison \cite{sandler_mobilenetv2_2019}.
+
+This report can help decide wether garbage processors should advocate for local automated sorting of trash (before pick up) or if attention should be directed toward automating sorting in recycling plants.
+Accuracy is important, since contaminated sorted products can result in the whole batch turning bad.
+
+\subsection*{A note on the structure of the study program}
+The cohort of 2023-2024 has the interesting study program which planned the introduction to deep learning course in the final semester.
+As such, our cohort has formal education in traditional machine learning, but not in deep learning methods.
+I genuinely have had know idea what I am doing, but at least I am learning something new.
+
+\section{Method}
+Two pretrained models were finetuned on the TACO dataset.
+Cross entropy was used as a loss function given the multiple classes in the dataset.
+Epochs were chosen manually, given the, relatively speaking, small problem set out to solve.
+
+
+\subsection{Dataset}
+A subset was generated on the TACO dataset\cite{proenca_taco_2020}.
+This dataset consists of images containing 59 categories of trash, annotated by a polygon which can be used as ground truth.
+The dataset follows the COCO conventions, which is best used for object detection tasks.
+Multiple objects, belonging to multiple classes, can occur in a single image, complicating object classification.
+
+\subsection{Augmenting the dataset}
+To simplify the task for the project assignment, a subset of the dataset was made.
+The bounding boxes provided by the annotations were used to crop the images, making sure the object is centered.
+This is problematic because this hinders generalisation, yet this allows for the dataset be used for object classification.
+The to be classified object will be centered, thus the model should be able to distinguish the object centered and those in the perifery.
+Some classes did not yield enough instances, which lead to heavy class imbalances, and were discarded from the dataset.
+
+Data augmentation was considered, by flipping and rotating images, but let to a decrease in model performance.
+
+
+\subsection{Baseline}
+A baseline for the cross entropy was calculated to be $ln(n)$ where n corresponds to the amount of classes.
+Suppose a model having a cross entropy higher than the baseline, this would signify the model performing worse than chance.
+Consequently, a model having a cross entropy lower than the baseline would signify the model performing better than chance.
+
+\subsection{Architecture}
+Two models were finetuned on the TACO dataset, MobileNetV2 and EfficientNetB7.
+Both models were downloaded using tensorflow and were pretrained on imagenet.
+
+MobileNetV2, consisting of 3.4M parameters, was chosen because of its lightweight profile, capable of running on embedded devices, which is inline with the goals of making a trash classifier.
+
+EfficientNetB7, consisting of 30M parameters,  was chosen as a bigger alternative to see if bigger models increase the accuracy of the classification.
+
+\section{Results}
+MobileNetV2 performs worse than chance on all categories (see \ref{fig:mobile_pred}).
+While it does have the capacity to memorise the training set, it fails to generalise the problem (see \ref{fig:mobile}).
+The randomised predictions come most apparent when viewing the confusion matrix (see \ref{fig:mobile_conf}).
+
+EfficientNetB7 is much more reliable, in the sense that it performs worse than chance on just one category (see \ref{fig:effecientnet_pred}).
+This model also has the capacity to memorise the training set, but does perform much better on the validation set, but is below acceptable for a production model (see \ref{fig:effcientnet}).
+
+\section{Discussion}
+This report shows the messiness of using real world data in machine learning applications.
+The heavy processing of the TACO dataset, which to be fair, is not of the greatest quality for object classification, has resulted in all objects being centred, most of them being cropped, and many being discarded.
+While smaller models might be capable of running on embedded systems, they have yet to meet the accuracy needed for reliable trash sorting.
+
+Given above, automated trash classification might help recycling.
+In it current form (read: in this project I did as a bachelor's student), automated sorting would be most effective if done in a recycling plant.
+Yet given the accuracy and potential contamination of sorted products, current methods are not sufficiently developed to automate garbage sorting.
+
+
+\bibliographystyle{plain}
+\bibliography{project_ai4ne}
+
+\pagebreak
+
+
+\appendix
+\section{Figures}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/efficientnet.png}
+    \caption{Top: EfficientNetB7 is able to memorise the training set, however, fails to generalise.
+    Bottom: Cross entropy loss for the validation set actually increases, which point to the model memorising the testset instead of generalising}
+    \label{fig:effcientnet}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/efficient_pred.png}
+    \caption{While EfficientNetB7 is able to classify some classes, such as \textit{plastic film} and \textit{pop tab}, correctly, it performs worse than chance on the class \textit{disposable plastic cup}}
+    \label{fig:effecientnet_pred}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/efficient_conf.png}
+    \caption{Confusion matrix of EfficientNetB7}
+    \label{fig:effecientnet_conf}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/mobilenet.png}
+    \caption{Top: MobileNetV2 is able to memorise the training set, however, fails to generalise.
+    Bottom: Cross entropy loss for the validation set actually increases, which point to the model memorising the testset instead of generalising}
+    \label{fig:mobile}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/mobilenet_pred.png}
+    \caption{MobileNetV2 does worse than chance on every category}
+    \label{fig:mobile_pred}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/mobilenet_conf.png}
+    \caption{Confusion matrix of MobileNetV2}
+    \label{fig:mobile_conf}
+\end{figure}
+
+\end{document}

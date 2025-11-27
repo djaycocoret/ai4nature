@@ -1,0 +1,22 @@
+\begin{thebibliography}{1}
+
+\bibitem{proenca_taco_2020}
+Pedro~F. Proença and Pedro Simões.
+\newblock {TACO}: {Trash} {Annotations} in {Context} for {Litter} {Detection},
+  March 2020.
+\newblock arXiv:2003.06975 [cs].
+
+\bibitem{sandler_mobilenetv2_2019}
+Mark Sandler, Andrew Howard, Menglong Zhu, Andrey Zhmoginov, and Liang-Chieh
+  Chen.
+\newblock {MobileNetV2}: {Inverted} {Residuals} and {Linear} {Bottlenecks},
+  March 2019.
+\newblock arXiv:1801.04381 [cs].
+
+\bibitem{tan_efficientnet_2020}
+Mingxing Tan and Quoc~V. Le.
+\newblock {EfficientNet}: {Rethinking} {Model} {Scaling} for {Convolutional}
+  {Neural} {Networks}, September 2020.
+\newblock arXiv:1905.11946 [cs].
+
+\end{thebibliography}

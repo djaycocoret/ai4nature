@@ -1,0 +1,2 @@
+\contentsline {figure}{\numberline {1}{\ignorespaces Top: EfficientNetB7 is able to memorise the training set, however, fails to generalise. Bottom: Cross entropy loss for the validation set actually increases, which point to the model memorising the testset instead of generalising}}{5}{figure.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces While EfficientNetB7 is able to classify some classes, such as \textit {plastic film} and \textit {pop tab}, correctly, it performs worse than chance on the class \textit {disposable plastic cup}}}{6}{figure.2}%
